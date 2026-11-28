@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>매일 10원</title>
+    <meta
+      name="description"
+      content="박서연에게 빌린 5,000원. 한국 시간 자정마다 10원씩 늘어나고, 지난 날과 증거 파일을 보여 줍니다."
+    />
+    <meta name="theme-color" content="#f4efe4" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Song+Myung&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f4efe4;
+        --sheet: #fffdf8;
+        --ink: #1b1612;
+        --muted: #6d6258;
+        --line: #e6dccb;
+        --seal: #b42318;
+        --on-seal: #fff8f6;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-font-smoothing: antialiased; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "IBM Plex Sans KR", sans-serif;
+        line-height: 1.5;
+      }
+      main {
+        max-width: 36rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      h1, h2 { text-wrap: balance; font-weight: 400; margin: 0; }
+      h1 { font-family: "Song Myung", serif; font-size: 3rem; line-height: 1.15; margin-top: 0.25rem; }
+      h2 { font-family: "Song Myung", serif; font-size: 1.5rem; }
+      p { margin: 0; }
+      .kicker { color: var(--seal); font-size: 0.875rem; font-weight: 500; }
+      .muted { color: var(--muted); }
+      .lead { font-size: 1rem; line-height: 1.65; }
+      .card {
+        background: var(--sheet);
+        border: 1px solid var(--line);
+        border-radius: 1.5rem;
+        padding: 1.5rem;
+      }
+      .hero { padding: 1.75rem 1.5rem; box-shadow: 0 1px 2px rgb(27 22 18 / 6%); }
+      .amount {
+        display: flex;
+        align-items: baseline;
+        gap: 0.25rem;
+        margin-top: 0.5rem;
+        font-family: "Song Myung", serif;
+      }
+      .amount strong {
+        font-weight: 400;
+        font-size: 3.75rem;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      .amount span { font-size: 1.5rem; }
+      .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.5rem; }
+      .stat { background: var(--paper); border-radius: 1rem; padding: 0.75rem 1rem; }
+      .stat b {
+        display: block;
+        margin-top: 0.25rem;
+        font-family: "Song Myung", serif;
+        font-weight: 400;
+        font-size: 1.5rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .row-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        align-items: center;
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+      }
+      .clock { color: var(--seal); font-variant-numeric: tabular-nums; }
+      .track { height: 0.375rem; background: var(--line); border-radius: 999px; overflow: hidden; }
+      .bar { height: 100%; background: var(--seal); width: 0; }
+      .note { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.6; }
+      ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+      li {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.75rem 0;
+        border-top: 1px solid var(--line);
+        font-size: 0.875rem;
+        font-variant-numeric: tabular-nums;
+      }
+      li:first-child { border-top: 0; }
+      li strong { font-weight: 600; }
+      .file {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+        margin-top: 1rem;
+      }
+      .icon {
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 1rem;
+        background: var(--paper);
+        color: var(--seal);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .name { font-weight: 500; word-break: break-all; }
+      a.dl {
+        margin-top: 1.25rem;
+        height: 3rem;
+        border-radius: 1rem;
+        background: var(--seal);
+        color: var(--on-seal);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1rem;
+      }
+      a.dl:hover { opacity: 0.92; }
+      header.top { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+      .seal {
+        width: 4rem;
+        height: 4rem;
+        border: 2px solid var(--seal);
+        color: var(--seal);
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        font-family: "Song Myung", serif;
+        font-size: 1.125rem;
+        flex: none;
+      }
+      .foot { font-size: 0.875rem; line-height: 1.65; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <div>
+          <p class="kicker">차용 원장 · 박서연</p>
+          <h1>매일 10원</h1>
+        </div>
+        <div class="seal" aria-hidden="true">차용</div>
+      </header>
+      <p class="lead muted">
+        2026년 11월 25일에 빌린 원금 5,000원. 한국 시간 00시 00분이 되면 10원이 자동으로 더해집니다.
+      </p>
+
+      <section class="card hero">
+        <p class="muted" style="font-size: 0.875rem; font-weight: 500">지금 금액</p>
+        <p class="amount"><strong id="amount">5,000</strong><span>원</span></p>
+        <div class="stats">
+          <div class="stat"><span class="muted" style="font-size: 0.875rem">지난 날</span><b id="days">0일</b></div>
+          <div class="stat"><span class="muted" style="font-size: 0.875rem">더해진 돈</span><b id="added">+0원</b></div>
+        </div>
+        <div style="margin-top: 1.5rem">
+          <div class="row-top">
+            <span>다음 10원까지</span>
+            <span class="clock muted" id="remain">00:00:00</span>
+          </div>
+          <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress" aria-label="다음 가산까지 오늘 진행">
+            <div class="bar" id="bar"></div>
+          </div>
+          <p class="note muted" id="note"></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>계산</h2>
+        <ul>
+          <li><span class="muted">원금</span><span>5,000원</span></li>
+          <li><span class="muted" id="rate-label">10원 × 0일</span><span id="rate-value">+0원</span></li>
+          <li><strong>합계</strong><strong id="total">5,000원</strong></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>증거 파일</h2>
+        <div class="file">
+          <div class="icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 7h16v12H4z" />
+              <path d="M8 7V5h8v2" />
+              <path d="M8 13h8" />
+            </svg>
+          </div>
+          <div>
+            <p class="name">돈빌린증거(박서연).zip</p>
+            <p class="muted" style="font-size: 0.875rem; margin-top: 0.15rem">6.6MB · 스크린샷 10장</p>
+          </div>
+        </div>
+        <a class="dl" id="download" href="./evidence.zip" download="돈빌린증거(박서연).zip">파일 다운로드</a>
+      </section>
+
+      <p class="foot muted">
+        금액은 기기에 저장하지 않습니다. 페이지를 켜 둔 채로 자정이 되어도, 나중에 다시 열어도 같은 날짜 기준으로 계산됩니다.
+      </p>
+    </main>
+    <script>
+      var START = Date.UTC(2026, 10, 24, 15, 0, 0);
+      var DAY = 86400000;
+      var PRINCIPAL = 5000;
+      var DAILY = 10;
+      var won = new Intl.NumberFormat("ko-KR");
+
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function tick() {
+        var now = Date.now();
+        var days = 0;
+        var msUntil = DAY;
+        var progress = 0;
+        if (now > START) {
+          var elapsed = now - START;
+          days = Math.floor(elapsed / DAY);
+          var into = elapsed % DAY;
+          msUntil = DAY - into;
+          progress = into / DAY;
+        } else {
+          msUntil = START - now || DAY;
+        }
+        var added = days * DAILY;
+        var amount = PRINCIPAL + added;
+        var totalSec = Math.max(0, Math.ceil(msUntil / 1000));
+        document.getElementById("amount").textContent = won.format(amount);
+        document.getElementById("days").textContent = won.format(days) + "일";
+        document.getElementById("added").textContent = "+" + won.format(added) + "원";
+        document.getElementById("remain").textContent =
+          pad(Math.floor(totalSec / 3600)) + ":" + pad(Math.floor((totalSec % 3600) / 60)) + ":" + pad(totalSec % 60);
+        document.getElementById("bar").style.width = Math.round(progress * 100) + "%";
+        document.getElementById("progress").setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+        document.getElementById("rate-label").textContent = won.format(DAILY) + "원 × " + won.format(days) + "일";
+        document.getElementById("rate-value").textContent = "+" + won.format(added) + "원";
+        document.getElementById("total").textContent = won.format(amount) + "원";
+        document.getElementById("note").textContent = days === 0
+          ? "아직 자정을 한 번도 넘기지 않았습니다. 넘기는 순간 5,010원이 됩니다."
+          : "자정을 " + won.format(days) + "번 넘겨, 하루에 " + won.format(DAILY) + "원씩 더했습니다.";
+      }
+      tick();
+      setInterval(tick, 1000);
+    </script>
+  </body>
+</html>
