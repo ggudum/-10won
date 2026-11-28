@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "매일 10원",
+      "hasCanvas": false,
+      "bodyTextLen": 329,
+      "bodyTextHash": "c690e13c138e28be04538fbdba6a3c209149c668490331887838d79cf272e014",
+      "bodyTextPrefix": "차용 원장 · 박서연 매일 10원 차용 2026년 11월 25일에 빌린 원금 5,000원. 한국 시간 00시 00분",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "매일 10원",
+      "hasCanvas": false,
+      "bodyTextLen": 329,
+      "bodyTextHash": "3f2102c01a54e8624475b5905819290bc89e45d86c036584c811e4db5651cd75",
+      "bodyTextPrefix": "차용 원장 · 박서연 매일 10원 차용 2026년 11월 25일에 빌린 원금 5,000원. 한국 시간 00시 00분",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
